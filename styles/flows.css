@@ -403,3 +403,261 @@ body.flow-open { overflow: hidden; }
   max-width: 90vw;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ------- Skin-analysis visual gallery (annotated per concern) ------- */
+.skin-viz {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 900px) { .skin-viz { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .skin-viz { grid-template-columns: 1fr; } }
+
+.sa-card {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+.sa-card__image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #2a1c17;
+}
+.sa-card__image img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.9);
+}
+.sa-card__corner {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(20,10,8,0.6);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+.sa-card__corner.weak { background: rgba(201, 136, 107, 0.85); }
+.sa-card__corner.strong { background: rgba(122, 153, 115, 0.85); }
+
+.sa-overlay {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+
+/* HYDRATION — soft blue glow on cheeks + forehead, suggesting moisture */
+.sa-overlay--hydration {
+  background:
+    radial-gradient(ellipse 18% 12% at 30% 58%, rgba(140,210,230,0.50), transparent 60%),
+    radial-gradient(ellipse 18% 12% at 70% 58%, rgba(140,210,230,0.50), transparent 60%),
+    radial-gradient(ellipse 35% 12% at 50% 25%, rgba(140,210,230,0.35), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* PIGMENTATION — discrete amber spots at plausible locations */
+.sa-overlay--pigmentation::before,
+.sa-overlay--pigmentation::after,
+.sa-overlay--pigmentation {
+  box-sizing: border-box;
+}
+.sa-overlay--pigmentation {
+  background:
+    radial-gradient(circle 10px at 32% 44%, rgba(140, 70, 40, 0.75), transparent 60%),
+    radial-gradient(circle 7px  at 36% 50%, rgba(140, 70, 40, 0.65), transparent 60%),
+    radial-gradient(circle 9px  at 68% 48%, rgba(140, 70, 40, 0.70), transparent 60%),
+    radial-gradient(circle 6px  at 65% 54%, rgba(140, 70, 40, 0.60), transparent 60%),
+    radial-gradient(circle 7px  at 55% 30%, rgba(140, 70, 40, 0.55), transparent 60%),
+    radial-gradient(circle 9px  at 46% 65%, rgba(140, 70, 40, 0.65), transparent 60%);
+  mix-blend-mode: multiply;
+}
+.sa-overlay--pigmentation::after {
+  content: "";
+  position: absolute;
+  top: 44%; left: 32%;
+  width: 38px; height: 38px;
+  margin-left: -19px; margin-top: -19px;
+  border: 1.5px solid rgba(140, 70, 40, 0.6);
+  border-radius: 50%;
+  box-shadow:
+    130px 30px 0 -16px rgba(140, 70, 40, 0.6),
+    140px 110px 0 -18px rgba(140, 70, 40, 0.55);
+}
+
+/* PORES — tiny dot texture clustered on nose/T-zone */
+.sa-overlay--pores {
+  background-image: radial-gradient(circle 1.2px at 50% 50%, rgba(220, 80, 110, 0.75), transparent 70%);
+  background-size: 6px 6px;
+  -webkit-mask: radial-gradient(ellipse 14% 20% at 50% 55%, black 55%, transparent 85%);
+          mask: radial-gradient(ellipse 14% 20% at 50% 55%, black 55%, transparent 85%);
+}
+
+/* WRINKLES — thin horizontal strokes on forehead + eye-corner crow's-feet */
+.sa-overlay--wrinkles::before,
+.sa-overlay--wrinkles::after {
+  content: "";
+  position: absolute;
+  background: rgba(90, 60, 30, 0.55);
+  transform-origin: center;
+  mix-blend-mode: multiply;
+}
+.sa-overlay--wrinkles::before {
+  top: 20%; left: 32%; width: 36%; height: 1.5px;
+  box-shadow: 0 7px 0 -0.5px rgba(90,60,30,0.4), 0 14px 0 -0.5px rgba(90,60,30,0.32);
+  border-radius: 999px;
+}
+.sa-overlay--wrinkles::after {
+  top: 42%; left: 18%; width: 10%; height: 1.5px;
+  transform: rotate(-18deg);
+  box-shadow:
+    0 4px 0 rgba(90,60,30,0.38),
+    90vw 0 0 rgba(90,60,30,0) /* placeholder; real mirror below */;
+  border-radius: 999px;
+}
+.sa-overlay--wrinkles {
+  background:
+    linear-gradient(100deg, transparent 70%, rgba(90,60,30,0.4) 71%, rgba(90,60,30,0.4) 78%, transparent 79%);
+  background-size: 10% 1.5px;
+  background-position: 75% 42%;
+  background-repeat: no-repeat;
+}
+
+/* REDNESS — soft red shaded region on both cheeks */
+.sa-overlay--redness {
+  background:
+    radial-gradient(ellipse 22% 16% at 28% 58%, rgba(230, 70, 90, 0.55), transparent 65%),
+    radial-gradient(ellipse 22% 16% at 72% 58%, rgba(230, 70, 90, 0.55), transparent 65%);
+  mix-blend-mode: multiply;
+}
+
+/* UV DAMAGE — golden haze on upper face */
+.sa-overlay--uv_damage {
+  background:
+    linear-gradient(180deg, rgba(220, 170, 70, 0.55) 0%, rgba(220, 170, 70, 0.2) 40%, transparent 55%);
+  mix-blend-mode: multiply;
+}
+
+/* OIL BALANCE — shiny highlights on T-zone */
+.sa-overlay--oiliness {
+  background:
+    radial-gradient(ellipse 10% 18% at 50% 55%, rgba(255, 255, 200, 0.55), transparent 60%),
+    radial-gradient(ellipse 25% 8%  at 50% 24%, rgba(255, 255, 200, 0.45), transparent 70%),
+    radial-gradient(ellipse 8%  10% at 50% 80%, rgba(255, 255, 200, 0.35), transparent 65%);
+  mix-blend-mode: screen;
+}
+
+.sa-card__foot {
+  padding: 10px 12px 12px;
+}
+.sa-card__name {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.sa-card__detail {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 8px;
+  line-height: 1.35;
+}
+.sa-card__row {
+  display: flex; align-items: center; gap: 8px;
+}
+.sa-card__score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+}
+.sa-card__bar {
+  flex: 1; height: 3px;
+  background: var(--border-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.sa-card__bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-ink), var(--rose-deep));
+}
+.sa-card__bar.weak > div { background: linear-gradient(90deg, #C9886B, #E9B299); }
+.sa-card__bar.strong > div { background: linear-gradient(90deg, #7A9973, var(--sage)); }
+
+/* ------- Beauty-ID scan history timeline ------- */
+.bid-history {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bid-history__item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  align-items: center;
+}
+.bid-history__item.latest {
+  border-color: var(--rose-deep);
+  background: linear-gradient(135deg, rgba(249,228,226,0.3), #fff);
+}
+.bid-history__date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.bid-history__date strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+}
+.bid-history__scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 20px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.bid-history__scores > div {
+  display: flex; justify-content: space-between; gap: 6px;
+}
+.bid-history__scores b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-weight: 500;
+}
+.bid-history__delta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding-left: 4px;
+}
+.bid-history__delta.up { color: #4f7a48; }
+.bid-history__delta.down { color: #a45e40; }
+.bid-history__meta {
+  text-align: right;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bid-history__meta .chip {
+  font-size: 9px;
+  padding: 3px 8px;
+}
+.bid-history__label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-ink);
+  margin: 16px 0 8px;
+}
+@media (max-width: 700px) {
+  .bid-history__item { grid-template-columns: 1fr; }
+  .bid-history__scores { grid-template-columns: 1fr 1fr; }
+  .bid-history__meta { text-align: left; }
+}

@@ -2,25 +2,43 @@
 (function () {
   // 14 concerns from the original proposal to MiiN
   const CONCERNS_EN = [
-    { key: 'hydration',   name: 'Hydration',    score: 74, strong: true },
-    { key: 'pigment',     name: 'Pigmentation', score: 38, weak: true },
-    { key: 'pores',       name: 'Pores',        score: 52 },
-    { key: 'wrinkles',    name: 'Wrinkles',     score: 81, strong: true },
-    { key: 'redness',     name: 'Redness',      score: 46 },
-    { key: 'oiliness',    name: 'Oil balance',  score: 58 },
-    { key: 'texture',     name: 'Texture',      score: 67 },
-    { key: 'elasticity',  name: 'Elasticity',   score: 78, strong: true },
-    { key: 'darkcircles', name: 'Dark circles', score: 44, weak: true },
-    { key: 'radiance',    name: 'Radiance',     score: 71 },
-    { key: 'acne',        name: 'Acne',         score: 62 },
-    { key: 'fine_lines',  name: 'Fine lines',   score: 76 },
-    { key: 'sensitivity', name: 'Sensitivity',  score: 64 },
-    { key: 'uv_damage',   name: 'UV damage',    score: 48, weak: true },
+    { key: 'hydration',    name: 'Hydration',    score: 74, strong: true },
+    { key: 'pigmentation', name: 'Pigmentation', score: 38, weak: true },
+    { key: 'pores',        name: 'Pores',        score: 52 },
+    { key: 'wrinkles',     name: 'Wrinkles',     score: 81, strong: true },
+    { key: 'redness',      name: 'Redness',      score: 46, weak: true },
+    { key: 'oiliness',     name: 'Oil balance',  score: 58 },
+    { key: 'texture',      name: 'Texture',      score: 67 },
+    { key: 'elasticity',   name: 'Elasticity',   score: 78, strong: true },
+    { key: 'darkcircles',  name: 'Dark circles', score: 44, weak: true },
+    { key: 'radiance',     name: 'Radiance',     score: 71 },
+    { key: 'acne',         name: 'Acne',         score: 62 },
+    { key: 'fine_lines',   name: 'Fine lines',   score: 76 },
+    { key: 'sensitivity',  name: 'Sensitivity',  score: 64 },
+    { key: 'uv_damage',    name: 'UV damage',    score: 48, weak: true },
   ];
   const CONCERNS_ES = {
-    hydration: 'Hidratación', pigment: 'Pigmentación', pores: 'Poros', wrinkles: 'Arrugas', redness: 'Rojeces',
+    hydration: 'Hidratación', pigmentation: 'Pigmentación', pores: 'Poros', wrinkles: 'Arrugas', redness: 'Rojeces',
     oiliness: 'Equilibrio graso', texture: 'Textura', elasticity: 'Elasticidad', darkcircles: 'Ojeras',
     radiance: 'Luminosidad', acne: 'Acné', fine_lines: 'Líneas finas', sensitivity: 'Sensibilidad', uv_damage: 'Daño UV',
+  };
+  // Which concerns get annotated visuals (the ones the reviewer expects to see detected on the face)
+  const VIS_CONCERNS = ['hydration', 'pigmentation', 'pores', 'wrinkles', 'redness', 'uv_damage'];
+  const VIS_DETAILS_EN = {
+    hydration:    '3 zones detected · cheeks + forehead',
+    pigmentation: '6 spots · forehead + cheekbones',
+    pores:        'T-zone cluster · nose',
+    wrinkles:     'Forehead lines + faint crow\u2019s-feet',
+    redness:      'Diffuse on both cheeks',
+    uv_damage:    'Upper-face pigment drift',
+  };
+  const VIS_DETAILS_ES = {
+    hydration:    '3 zonas · mejillas + frente',
+    pigmentation: '6 manchas · frente + pómulos',
+    pores:        'Zona T · nariz',
+    wrinkles:     'Líneas frontales + patas de gallo',
+    redness:      'Difusa en ambas mejillas',
+    uv_damage:    'Deriva de pigmento superior',
   };
   // Recommended MiiN routine for "dehydrated + pigmented skin" (our default case)
   const ROUTINE = [
@@ -82,6 +100,35 @@
 
   function showResult() {
     const lang = document.body.classList.contains('es') ? 'es' : 'en';
+
+    // Annotated visuals per concern
+    const viz = result.querySelector('.skin-viz');
+    if (viz) {
+      viz.innerHTML = VIS_CONCERNS.map(key => {
+        const c = CONCERNS_EN.find(x => x.key === key);
+        if (!c) return '';
+        const name = lang === 'es' ? (CONCERNS_ES[key] || c.name) : c.name;
+        const detail = lang === 'es' ? (VIS_DETAILS_ES[key] || '') : (VIS_DETAILS_EN[key] || '');
+        const klass = c.weak ? 'weak' : c.strong ? 'strong' : '';
+        return `
+          <div class="sa-card">
+            <div class="sa-card__image">
+              <span class="sa-card__corner ${klass}">${c.score}/100</span>
+              <img src="assets/hero-editorial.jpg" alt="">
+              <div class="sa-overlay sa-overlay--${key}"></div>
+            </div>
+            <div class="sa-card__foot">
+              <div class="sa-card__name">${name}</div>
+              <div class="sa-card__detail">${detail}</div>
+              <div class="sa-card__row">
+                <div class="sa-card__bar ${klass}"><div style="width:${c.score}%"></div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // Fill scores
     const grid = result.querySelector('.score-grid');
     grid.innerHTML = CONCERNS_EN.map(c => `
