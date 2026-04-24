@@ -1,18 +1,18 @@
 // Bottom demo-nav chip + language toggle — present on every page
 (function () {
   const PAGES = [
-    // Customer-facing (what the shopper sees on miin-cosmetics.com)
-    { group: 'Customer journey', href: 'index.html',        label: 'Home',          hint: 'MiiN homepage' },
-    { group: 'Customer journey', href: 'pdp-serum.html',    label: 'Skincare PDP',  hint: 'Skin scan inline' },
-    { group: 'Customer journey', href: 'pdp-shampoo.html',  label: 'Haircare PDP',  hint: 'Hair scan inline' },
-    { group: 'Customer journey', href: 'pdp-lipstick.html', label: 'Makeup PDP',    hint: 'VTO inline · shade only' },
-    { group: 'Customer journey', href: 'beauty-id.html',    label: 'My account',    hint: 'Stored scans + shades' },
-    // In-store
-    { group: 'In-store',         href: 'store-mirror.html', label: 'Self-serve mirror', hint: 'Landscape kiosk' },
-    { group: 'In-store',         href: 'store-operator.html', label: 'Staff operator',  hint: 'Laia\u2019s iPad' },
-    // Brand (what MiiN gets under the hood)
-    { group: 'For MiiN',         href: 'brand-data.html',   label: 'Data under the hood', hint: 'What each scan captures' },
-    { group: 'For MiiN',         href: 'nudges.html',       label: 'Nudges',        hint: 'WhatsApp + email triggered by data' },
+    { group: 'Pitch',           href: 'index.html',         label: 'Interactive pitch', hint: 'Hero + 3 capability demos' },
+    // How it looks on your PDPs (the 3 capability examples)
+    { group: 'On your PDPs',    href: 'pdp-serum.html',     label: 'Skincare PDP',      hint: 'Mediheal · Skin AI inline' },
+    { group: 'On your PDPs',    href: 'pdp-shampoo.html',   label: 'Haircare PDP',      hint: 'Dr.FORHAIR · Hair AI inline' },
+    { group: 'On your PDPs',    href: 'pdp-lipstick.html',  label: 'Makeup PDP',        hint: 'Laka · VTO inline' },
+    // Compounding value
+    { group: 'Beyond the scan', href: 'beauty-id.html',     label: 'Customer account',  hint: 'What the shopper sees · history tracking' },
+    { group: 'Beyond the scan', href: 'store-mirror.html',  label: 'In-store mirror',   hint: 'Boutique self-serve kiosk' },
+    { group: 'Beyond the scan', href: 'store-operator.html',label: 'Staff iPad',        hint: 'Associate dossier when shopper walks in' },
+    { group: 'Beyond the scan', href: 'nudges.html',        label: 'WhatsApp + email',  hint: 'Triggered from the scan record' },
+    // Brand-facing technical
+    { group: 'For MiiN',        href: 'brand-data.html',    label: 'Data spec',         hint: 'What each scan captures · API' },
   ];
 
   const here = location.pathname.split('/').pop() || 'index.html';
