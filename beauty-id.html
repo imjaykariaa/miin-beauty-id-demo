@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Beauty ID · MiiN Cosmetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+  /* Beauty ID page-specific */
+  .bid-hero {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--surface-warm) 60%);
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .bid-hero__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+  }
+  .bid-hero__avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 36px;
+    font-style: italic;
+  }
+  .bid-hero__name { font-family: var(--font-display); font-size: 44px; line-height: 1.1; }
+  .bid-hero__name em { font-style: italic; }
+  .bid-hero__meta { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
+  .bid-hero__meta span::before { content: "·"; margin-right: 12px; color: var(--border); }
+  .bid-hero__meta span:first-child::before { content: ""; margin: 0; }
+  .bid-hero__id { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  .bid-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    align-items: flex-start;
+  }
+  .bid-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .bid-card__head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .bid-card__head h3 { font-family: var(--font-display); font-size: 24px; }
+  .bid-card__head .delta {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: var(--sage); color: var(--ink);
+  }
+
+  .mini-scores {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 8px 20px;
+  }
+
+  .shade-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .shade-grid__item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    cursor: pointer;
+  }
+  .shade-grid__dot { width: 56px; height: 56px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+  .shade-grid__name { font-size: 10px; line-height: 1.2; color: var(--ink-soft); letter-spacing: 0.02em; }
+  @media (max-width: 760px) { .shade-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .routine-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  @media (max-width: 760px) { .routine-strip { grid-template-columns: repeat(2, 1fr); } .bid-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+  .refill {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    border-radius: 12px; background: var(--surface-warm);
+    margin-bottom: 8px; font-size: 13px;
+  }
+  .refill__img { width: 40px; height: 40px; border-radius: 8px; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    overflow: hidden;
+  }
+  .refill__img img { max-width: 80%; max-height: 80%; object-fit: contain; mix-blend-mode: multiply; }
+  .refill__name { flex: 1; }
+  .refill__name strong { display: block; font-weight: 500; }
+  .refill__name small { color: var(--muted); font-size: 11px; }
+  .refill__chip { background: var(--rose); color: var(--ink); padding: 4px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 0.04em; }
+
+  .history-timeline { font-size: 13px; }
+  .history-timeline li {
+    display: grid; grid-template-columns: 90px 1fr auto;
+    gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light);
+  }
+  .history-timeline .mono { color: var(--muted); font-size: 11px; }
+  .history-timeline .kind {
+    padding: 2px 8px; border-radius: 999px; background: var(--surface);
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .consent-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; font-size: 13px; border-bottom: 1px solid var(--border-light); }
+  .toggle { position: relative; display: inline-block; width: 40px; height: 22px; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle__slider {
+    position: absolute; inset: 0; background: var(--border); border-radius: 999px;
+    transition: 180ms;
+  }
+  .toggle__slider::before {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+    background: #fff; border-radius: 50%;
+    transition: 180ms;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .toggle input:checked + .toggle__slider { background: var(--ink); }
+  .toggle input:checked + .toggle__slider::before { transform: translateX(18px); }
+
+  .empty-state { padding: 80px 0; text-align: center; }
+  .empty-state h2 { font-size: 36px; margin-bottom: 12px; }
+  .empty-state p { color: var(--ink-soft); max-width: 420px; margin: 0 auto 24px; }
+</style>
+</head>
+<body>
+
+<div class="usp-strip">
+  <span><span class="lang-en">Your glow, remembered across 48 MiiN boutiques</span><span class="lang-es">Tu glow, recordado en 48 tiendas MiiN</span></span>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__top">
+    <a href="index.html" class="site-header__logo">M<span>ii</span>N</a>
+    <nav class="site-nav">
+      <a href="#">Skincare</a>
+      <a href="pdp-lipstick.html">Makeup</a>
+      <a href="pdp-shampoo.html">Hair</a>
+      <a href="#">Body</a>
+      <a href="#">Brands</a>
+      <a href="beauty-id.html" style="color: var(--rose-ink);">Beauty ID</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="icon-btn">⌕</button>
+      <a class="icon-btn" href="beauty-id.html">◯</a>
+      <button class="icon-btn">⊕</button>
+    </div>
+  </div>
+</header>
+
+<!-- EMPTY STATE (no profile yet) -->
+<main id="bid-empty" class="empty-state" style="display:none;">
+  <div class="container">
+    <span class="eyebrow">MiiN Beauty ID</span>
+    <h2 style="margin: 16px 0 12px;"><span class="lang-en">Your <em style="font-style:italic;">glow</em> hasn't started yet.</span><span class="lang-es">Tu <em style="font-style:italic;">glow</em> aún no ha empezado.</span></h2>
+    <p><span class="lang-en">Scan your skin or hair, or try a lip shade — we'll remember it here for you, forever.</span><span class="lang-es">Escanea tu piel o cabello, o prueba un tono — lo recordaremos aquí para siempre.</span></p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn btn--primary" href="pdp-serum.html"><span class="lang-en">Scan my skin</span><span class="lang-es">Analizar piel</span></a>
+      <a class="btn btn--outline" href="pdp-lipstick.html"><span class="lang-en">Try a lip shade</span><span class="lang-es">Probar un tono</span></a>
+      <a class="btn btn--outline" href="pdp-shampoo.html"><span class="lang-en">Diagnose my hair</span><span class="lang-es">Diagnosticar cabello</span></a>
+    </div>
+  </div>
+</main>
+
+<!-- LOGGED-IN STATE -->
+<main id="bid-view" style="display:none;">
+  <section class="bid-hero">
+    <div class="container">
+      <div class="bid-hero__row">
+        <div class="bid-hero__avatar" id="bid-avatar">S</div>
+        <div>
+          <span class="eyebrow">MiiN Beauty ID · <span class="mono" id="bid-id">miin_—</span></span>
+          <h1 class="bid-hero__name" id="bid-greeting"><span class="lang-en">Hola, <em>Sara</em>.</span><span class="lang-es">Hola, <em>Sara</em>.</span></h1>
+          <div class="bid-hero__meta">
+            <span id="bid-home"><span class="lang-en">Home store · Barcelona · C/Bruc 49</span><span class="lang-es">Tu tienda · Barcelona · C/Bruc 49</span></span>
+            <span id="bid-phone">+34 —</span>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn--primary" href="pdp-serum.html"><span class="lang-en">New scan</span><span class="lang-es">Nuevo escaneo</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="bid-grid">
+      <!-- Main column -->
+      <div>
+        <!-- Mi piel -->
+        <div class="bid-card" id="card-skin">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Mi piel · last scan</span><span class="lang-es">Mi piel · último escaneo</span></h3>
+            <span class="delta" id="skin-delta"><span class="lang-en">+14 pts since March</span><span class="lang-es">+14 pts vs. marzo</span></span>
+          </div>
+          <div class="mini-scores" id="mini-skin"></div>
+          <div style="margin-top:14px; font-size:12px; color:var(--muted);">
+            <span class="lang-en">Last scan 22 April — hydration and UV damage still the weakest points. Your routine is targeting both.</span>
+            <span class="lang-es">Último escaneo 22 abril — hidratación y daño UV siguen flojos. Tu rutina apunta a ambos.</span>
+          </div>
+        </div>
+
+        <!-- Mi cabello -->
+        <div class="bid-card" id="card-hair">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Mi cabello · last scan</span><span class="lang-es">Mi cabello · último escaneo</span></h3>
+            <span class="delta" style="background: var(--rose);"><span class="lang-en">Moisture low</span><span class="lang-es">Hidratación baja</span></span>
+          </div>
+          <div class="mini-scores" id="mini-hair"></div>
+        </div>
+
+        <!-- Mis tonos -->
+        <div class="bid-card">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Mis tonos · saved shades</span><span class="lang-es">Mis tonos · tonos guardados</span></h3>
+            <a href="pdp-lipstick.html" style="font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose-ink);"><span class="lang-en">Open VTO</span><span class="lang-es">Abrir VTO</span></a>
+          </div>
+          <div class="shade-grid" id="shade-grid"></div>
+        </div>
+
+        <!-- Mi rutina -->
+        <div class="bid-card">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Mi rutina</span><span class="lang-es">Mi rutina</span></h3>
+            <span style="font-size:11px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase;"><span class="lang-en">4-step skin</span><span class="lang-es">4 pasos piel</span></span>
+          </div>
+          <div class="routine-strip" id="routine-strip">
+            <div class="product-card"><div class="routine__step-num">01 · Cleanse</div><div class="product-card__image"><img src="assets/products/cleanser-centella-foam.jpg"></div><div class="product-card__brand">SKIN1004</div><div class="product-card__name">Centella Foam</div></div>
+            <div class="product-card"><div class="routine__step-num">02 · Treat</div><div class="product-card__image"><img src="assets/products/serum-pore-remedy.jpg"></div><div class="product-card__brand">Mediheal</div><div class="product-card__name">Pore Remedy</div></div>
+            <div class="product-card"><div class="routine__step-num">03 · Moist.</div><div class="product-card__image"><img src="assets/products/cream-true-moisturizing.jpg"></div><div class="product-card__brand">Belif</div><div class="product-card__name">True Cream</div></div>
+            <div class="product-card"><div class="routine__step-num">04 · Protect</div><div class="product-card__image"><img src="assets/products/sunscreen-centella.jpg"></div><div class="product-card__brand">SKIN1004</div><div class="product-card__name">Sun Essence</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side column -->
+      <div>
+        <!-- Refill chip stack -->
+        <div class="bid-card">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Next refills</span><span class="lang-es">Próximas reposiciones</span></h3>
+            <span class="chip chip--rose"><span class="lang-en">WhatsApp on</span><span class="lang-es">WhatsApp activo</span></span>
+          </div>
+          <div class="refill">
+            <span class="refill__img"><img src="assets/products/serum-pore-remedy.jpg" alt=""></span>
+            <span class="refill__name"><strong>Pore Remedy Serum</strong><small>Mediheal · 50ml</small></span>
+            <span class="refill__chip"><span class="lang-en">12 days</span><span class="lang-es">12 días</span></span>
+          </div>
+          <div class="refill">
+            <span class="refill__img"><img src="assets/products/cream-true-moisturizing.jpg" alt=""></span>
+            <span class="refill__name"><strong>True Cream</strong><small>Belif · 50ml</small></span>
+            <span class="refill__chip"><span class="lang-en">28 days</span><span class="lang-es">28 días</span></span>
+          </div>
+          <div class="refill">
+            <span class="refill__img"><img src="assets/products/sunscreen-centella.jpg" alt=""></span>
+            <span class="refill__name"><strong>Sun Essence</strong><small>SKIN1004 · 50ml</small></span>
+            <span class="refill__chip"><span class="lang-en">40 days</span><span class="lang-es">40 días</span></span>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="bid-card">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Historial</span><span class="lang-es">Historial</span></h3>
+          </div>
+          <ul class="history-timeline" id="history-list"></ul>
+        </div>
+
+        <!-- Consent -->
+        <div class="bid-card">
+          <div class="bid-card__head">
+            <h3><span class="lang-en">Preferencias</span><span class="lang-es">Preferencias</span></h3>
+          </div>
+          <div class="consent-row">
+            <span><span class="lang-en">WhatsApp refill nudges</span><span class="lang-es">WhatsApp reposición</span></span>
+            <label class="toggle"><input type="checkbox" id="consent-wa" checked><span class="toggle__slider"></span></label>
+          </div>
+          <div class="consent-row">
+            <span><span class="lang-en">Email routine coach</span><span class="lang-es">Coach de rutina por email</span></span>
+            <label class="toggle"><input type="checkbox" id="consent-em" checked><span class="toggle__slider"></span></label>
+          </div>
+          <div class="consent-row" style="border-bottom:0; padding-bottom:0;">
+            <span><span class="lang-en">Data retention · 24 months</span><span class="lang-es">Datos · 24 meses</span></span>
+            <span class="mono" style="font-size:11px; color:var(--muted);">EU</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__legal">
+      <span>© 2026 MiiN Cosmetics S.L.</span>
+      <span class="site-footer__glamar">Powered by GlamAR · mockup</span>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/beauty-id.js"></script>
+<script src="scripts/demo-nav.js"></script>
+<script>
+(function render() {
+  const bid = BeautyID.load();
+  if (!bid || (!bid.skin_scans.length && !bid.hair_scans.length && !bid.shade_library.length && !bid.phone)) {
+    document.getElementById('bid-empty').style.display = 'block';
+    return;
+  }
+  document.getElementById('bid-view').style.display = 'block';
+
+  // Greeting
+  const name = bid.name || 'Sara';
+  document.getElementById('bid-avatar').textContent = (name[0] || 'S');
+  document.querySelectorAll('#bid-greeting em').forEach(e => e.textContent = name);
+  document.getElementById('bid-id').textContent = 'miin_' + (bid.created_at || '').slice(2, 10).replace(/-/g, '') + '…';
+  document.getElementById('bid-phone').textContent = bid.phone || '—';
+
+  // Skin mini scores (pick top 4 most recent)
+  const mini = (scans, target) => {
+    const el = document.getElementById(target);
+    if (!scans.length) { el.innerHTML = `<div style="color:var(--muted); font-size:13px;">No scan yet — <a href="pdp-serum.html" style="text-decoration:underline;">start one</a>.</div>`; return; }
+    const latest = scans[0];
+    el.innerHTML = latest.scores.slice(0, 6).map(s => `
+      <div class="score-row">
+        <div class="score-row__name">${s.name}</div>
+        <div class="score-row__val">${s.value}/100</div>
+        <div class="score-bar"><div class="score-bar__fill" style="width:${s.value}%;"></div></div>
+      </div>
+    `).join('');
+  };
+  mini(bid.skin_scans, 'mini-skin');
+  mini(bid.hair_scans, 'mini-hair');
+
+  // Shades
+  const sg = document.getElementById('shade-grid');
+  if (!bid.shade_library.length) {
+    sg.innerHTML = `<div style="grid-column:1 / -1; font-size:13px; color:var(--muted);">No shades saved yet. <a href="pdp-lipstick.html" style="text-decoration:underline;">Try one live →</a></div>`;
+  } else {
+    sg.innerHTML = bid.shade_library.slice(0, 12).map(s => `
+      <a class="shade-grid__item" href="pdp-lipstick.html">
+        <span class="shade-grid__dot" style="background:${s.hex}"></span>
+        <span class="shade-grid__name">${s.shade_name}</span>
+      </a>
+    `).join('');
+  }
+
+  // History
+  const hl = document.getElementById('history-list');
+  const items = (bid.history || []).slice(0, 8);
+  if (!items.length) {
+    hl.innerHTML = '<li><span>—</span><span style="color:var(--muted);">Nothing yet</span><span></span></li>';
+  } else {
+    hl.innerHTML = items.map(h => {
+      const d = new Date(h.at);
+      const dd = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+      return `<li><span class="mono">${dd}</span><span>${h.label}</span><span class="kind">${h.channel}</span></li>`;
+    }).join('');
+  }
+})();
+</script>
+</body>
+</html>

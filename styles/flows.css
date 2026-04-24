@@ -1,0 +1,405 @@
+/* ------- Shared scan / VTO full-screen flow chrome ------- */
+.flow {
+  position: fixed;
+  inset: 0;
+  background: #0b0b0b;
+  z-index: 200;
+  color: #fff;
+  display: none;
+  flex-direction: column;
+}
+.flow.open { display: flex; }
+body.flow-open { overflow: hidden; }
+
+.flow__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  position: relative;
+  z-index: 3;
+}
+.flow__back, .flow__help {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.flow__back:hover, .flow__help:hover { background: rgba(255,255,255,0.2); }
+.flow__title {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.flow__title small { display: block; font-size: 10px; letter-spacing: 0.14em; opacity: 0.7; text-transform: uppercase; margin-bottom: 2px; }
+
+/* ------- Camera stage ------- */
+.stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage video, .stage canvas, .stage img.stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage canvas { pointer-events: none; }
+.stage__placeholder {
+  max-width: 400px;
+  text-align: center;
+  padding: 32px;
+  color: #fff;
+  z-index: 2;
+}
+.stage__placeholder h3 { color: #fff; margin-bottom: 12px; font-family: var(--font-display); font-size: 28px; }
+.stage__placeholder p { color: rgba(255,255,255,0.7); font-size: 14px; }
+.stage__placeholder .btn--rose { margin-top: 20px; }
+
+/* Right-rail tool icons (VTO) */
+.tool-rail {
+  position: absolute;
+  right: 14px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3;
+}
+.tool-rail button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  font-size: 18px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.tool-rail button:hover { background: rgba(255,255,255,0.28); }
+.tool-rail .badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--rose-ink);
+  color: #fff;
+  font-size: 10px;
+  border-radius: 999px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Shutter */
+.shutter-row {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--sheet-h, 250px) + 14px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 3;
+}
+.shutter-row .soft-btn {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.shutter {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.28);
+}
+.shutter:hover { box-shadow: 0 0 0 6px rgba(255,255,255,0.34); }
+
+/* ------- Bottom sheet ------- */
+.sheet {
+  background: #fff;
+  color: var(--ink);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 16px 20px 20px;
+  position: relative;
+  z-index: 4;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.sheet__tabs {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.sheet__tab {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  text-align: center;
+  transition: color var(--transition), border-color var(--transition);
+}
+.sheet__tab.active { color: var(--ink); border-color: var(--rose-ink); font-weight: 500; }
+.sheet__panel { display: none; }
+.sheet__panel.active { display: block; }
+
+/* Shade rail */
+.shade-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  scrollbar-width: none;
+}
+.shade-rail::-webkit-scrollbar { display: none; }
+.shade {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 62px;
+}
+.shade__dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.shade.active .shade__dot {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--rose-ink);
+  transform: scale(1.05);
+}
+.shade__name {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.shade__sub {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+/* Finish pills */
+.finish-row { display: flex; gap: 10px; margin: 6px 0 18px; }
+.finish-pill {
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: #fff;
+}
+.finish-pill.active {
+  border-color: var(--rose-ink);
+  color: var(--rose-ink);
+  background: var(--rose);
+}
+
+/* Product recommendation card (inline horizontal) */
+.rec-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.rec-card:hover { background: var(--border-light); text-decoration: none; }
+.rec-card__img {
+  width: 48px; height: 48px; border-radius: var(--r-sm);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.rec-card__img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.rec-card__text { flex: 1; min-width: 0; }
+.rec-card__brand { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rec-card__name { font-size: 13px; font-weight: 500; }
+.rec-card__meta { font-size: 11px; color: var(--muted); }
+.rec-card__price { font-size: 13px; font-weight: 500; }
+
+/* Other-lipsticks list */
+.other-list { display: flex; flex-direction: column; gap: 6px; }
+
+/* ------- Scan result (skin/hair) ------- */
+.analyze-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.55));
+  z-index: 5;
+  gap: 20px;
+  color: #fff;
+}
+.analyze-overlay .ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: var(--rose);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.analyze-overlay .label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.analyze-overlay .sub {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Skin result card (full takeover) */
+.result {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  color: var(--ink);
+  z-index: 210;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+}
+.result.open { display: flex; }
+.result__hero {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.result__hero-img {
+  width: 72px; height: 72px; border-radius: var(--r-md);
+  background: var(--surface); overflow: hidden;
+  flex: 0 0 auto;
+}
+.result__hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.result__hero h2 { font-size: 22px; }
+.result__hero .eyebrow { margin-bottom: 4px; }
+
+.result__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.result h3 { margin-bottom: 12px; }
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 20px;
+}
+.score-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 13px;
+  align-items: center;
+  padding: 6px 0;
+}
+.score-row__name { color: var(--ink); }
+.score-row__val { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.score-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--border-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.score-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-ink), var(--rose-deep));
+  transition: width 600ms ease-out;
+}
+.score-row.weak .score-bar__fill { background: linear-gradient(90deg, #C9886B, #E9B299); }
+.score-row.strong .score-bar__fill { background: linear-gradient(90deg, #7A9973, var(--sage)); }
+
+.routine {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.routine .product-card__image { aspect-ratio: 1; }
+.routine__step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rose-ink);
+  letter-spacing: 0.08em;
+}
+.routine__step-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .routine { grid-template-columns: repeat(2, 1fr); }
+  .score-grid { grid-template-columns: 1fr; }
+  .result__body { padding: 16px; }
+}
+
+.result__actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-light);
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+}
+.result__actions .btn { flex: 1; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  z-index: 500;
+  max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

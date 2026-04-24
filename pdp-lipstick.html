@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laka · Fruity Glam Tint · MiiN Cosmetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/flows.css">
+</head>
+<body>
+
+<div class="usp-strip">
+  <span><span class="lang-en">Free shipping over €49</span><span class="lang-es">Envío gratis desde €49</span></span>
+  <span><span class="lang-en">2 complimentary samples with every order</span><span class="lang-es">2 muestras gratis en cada pedido</span></span>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__top">
+    <a href="index.html" class="site-header__logo">M<span>ii</span>N</a>
+    <nav class="site-nav">
+      <a href="index.html#skincare">Skincare</a>
+      <a href="pdp-lipstick.html">Makeup</a>
+      <a href="pdp-shampoo.html">Hair</a>
+      <a href="#">Body</a>
+      <a href="#">Brands</a>
+      <a href="beauty-id.html">Beauty ID</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="icon-btn" aria-label="Search">⌕</button>
+      <a class="icon-btn" href="beauty-id.html">◯</a>
+      <button class="icon-btn">⊕</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <span><a href="index.html">Home</a></span>
+    <span><a href="#">Makeup</a></span>
+    <span><a href="#">Lips</a></span>
+    <span>Fruity Glam Tint</span>
+  </nav>
+</div>
+
+<div class="container">
+  <div class="pdp">
+    <!-- Gallery -->
+    <div class="pdp__gallery">
+      <div class="pdp__thumbs">
+        <img src="assets/products/lipstick-fruity-glam.jpg" alt="Front" class="active">
+        <img src="assets/products/lipstick-thin-glow.jpg" alt="Swatch">
+        <img src="assets/products/lipstick-bonding-glow.jpg" alt="In use">
+        <img src="assets/products/lipstick-fruity-glam.jpg" alt="Back">
+      </div>
+      <div class="pdp__main">
+        <img src="assets/products/lipstick-fruity-glam.jpg" alt="Laka Fruity Glam Tint">
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="pdp__info">
+      <div class="pdp__brand">LAKA</div>
+      <h1 class="pdp__title">Fruity Glam Tint</h1>
+      <p class="pdp__sub"><span class="lang-en">Glossy water-tint · plumping · 4.5g</span><span class="lang-es">Tinte acuoso glossy · volumen · 4,5g</span></p>
+
+      <div class="pdp__rating">
+        <span class="stars">★★★★★</span>
+        <span>4.8 · 1,248 <span class="lang-en">reviews</span><span class="lang-es">reseñas</span></span>
+      </div>
+
+      <div class="pdp__price">
+        <span class="now">€15.99</span>
+        <span class="was">€18.99</span>
+        <span class="save"><span class="lang-en">–16% MiiN pick</span><span class="lang-es">–16% MiiN pick</span></span>
+      </div>
+
+      <!-- Shade selector -->
+      <div class="pdp__variants">
+        <div class="pdp__variants-label">
+          <span><span class="lang-en">Shade</span><span class="lang-es">Tono</span></span>
+          <strong id="shade-name">Cherry Bomb · #102</strong>
+        </div>
+        <div class="shade-swatches" id="pdp-shades">
+          <button class="shade-swatch" style="background:#C04040" data-name="Apple Crush · #101" title="Apple Crush"></button>
+          <button class="shade-swatch active" style="background:#A02235" data-name="Cherry Bomb · #102" title="Cherry Bomb"></button>
+          <button class="shade-swatch" style="background:#D06256" data-name="Peach Mong · #103" title="Peach Mong"></button>
+          <button class="shade-swatch" style="background:#8A3A55" data-name="Plum Pick · #104" title="Plum Pick"></button>
+          <button class="shade-swatch" style="background:#7A2A3E" data-name="Figgy Pop · #105" title="Figgy Pop"></button>
+          <button class="shade-swatch" style="background:#B4514E" data-name="Stelli · #106" title="Stelli"></button>
+          <button class="shade-swatch" style="background:#CE7663" data-name="Mellow · #107" title="Mellow"></button>
+          <button class="shade-swatch" style="background:#7F2E40" data-name="Berry Up · #108" title="Berry Up"></button>
+        </div>
+      </div>
+
+      <!-- Try-on CTA -->
+      <button class="pdp__try-on" data-open-vto>
+        <span style="font-size:20px;">◉</span>
+        <span>
+          <strong><span class="lang-en">Try it on live.</span><span class="lang-es">Pruébalo en vivo.</span></strong>
+          <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;"><span class="lang-en">Switch shades without wiping. All 8 in your camera.</span><span class="lang-es">Cambia de tonos sin quitarte nada. Los 8 en tu cámara.</span></div>
+        </span>
+        <span class="badge">MiiN ID</span>
+      </button>
+
+      <!-- Add to bag -->
+      <div class="pdp__cta-row">
+        <div class="pdp__qty">
+          <button id="qty-m">−</button>
+          <span id="qty">1</span>
+          <button id="qty-p">+</button>
+        </div>
+        <button class="btn btn--primary pdp__add"><span class="lang-en">Add to bag</span><span class="lang-es">Añadir a la bolsa</span></button>
+      </div>
+
+      <div class="pdp__meta">
+        <div class="pdp__meta-item"><strong><span class="lang-en">Free ship</span><span class="lang-es">Envío gratis</span></strong><span class="lang-en">over €49</span><span class="lang-es">desde €49</span></div>
+        <div class="pdp__meta-item"><strong><span class="lang-en">2 samples</span><span class="lang-es">2 muestras</span></strong><span class="lang-en">with order</span><span class="lang-es">con tu pedido</span></div>
+        <div class="pdp__meta-item"><strong><span class="lang-en">EU compliant</span><span class="lang-es">Conforme UE</span></strong><span class="lang-en">clean beauty</span><span class="lang-es">clean beauty</span></div>
+      </div>
+
+      <div class="pdp__acc">
+        <details open>
+          <summary><span class="lang-en">Description</span><span class="lang-es">Descripción</span></summary>
+          <p><span class="lang-en">A hydrating, juicy lip tint that melts into lips with a blurred, bitten-berry finish. Infused with fruit extracts and hyaluronic acid for lasting moisture. Vegan · cruelty-free · K-beauty bestseller.</span><span class="lang-es">Un tinte hidratante y jugoso que funde en los labios con un acabado difuminado y bitten-berry. Con extractos de fruta y ácido hialurónico. Vegano · cruelty-free · bestseller K-beauty.</span></p>
+        </details>
+        <details>
+          <summary><span class="lang-en">How to apply</span><span class="lang-es">Cómo aplicar</span></summary>
+          <p><span class="lang-en">Dab on the centre of the lip and blend outwards with a fingertip for a natural gradient. Layer for intensity.</span><span class="lang-es">Aplica en el centro del labio y difumina hacia fuera con la yema. Superpón para más intensidad.</span></p>
+        </details>
+        <details>
+          <summary><span class="lang-en">Ingredients</span><span class="lang-es">Ingredientes</span></summary>
+          <p class="mono">Water · Glycerin · Hyaluronic acid · Raspberry extract · Vitamin E · Mica · D&C Red 27 Lake.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Routine banner (lightweight on makeup) -->
+<section class="tight" style="background: var(--surface-warm);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow"><span class="lang-en">Pairs well with</span><span class="lang-es">Combina bien con</span></span>
+        <h2 style="margin-top:8px;"><span class="lang-en">Your <em style="font-style:italic;">glow</em>, layered.</span><span class="lang-es">Tu <em style="font-style:italic;">glow</em>, por capas.</span></h2>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+      <div class="product-card"><div class="product-card__image"><img src="assets/products/serum-pore-remedy.jpg"></div><div class="product-card__brand">Mediheal</div><div class="product-card__name">Pore Remedy Serum</div><div class="product-card__price">€24.99</div></div>
+      <div class="product-card"><div class="product-card__image"><img src="assets/products/cream-true-moisturizing.jpg"></div><div class="product-card__brand">Belif</div><div class="product-card__name">True Cream</div><div class="product-card__price">€39.00</div></div>
+      <div class="product-card"><div class="product-card__image"><img src="assets/products/sunscreen-centella.jpg"></div><div class="product-card__brand">SKIN1004</div><div class="product-card__name">Centella Sun Essence</div><div class="product-card__price">€22.99</div></div>
+      <div class="product-card"><div class="product-card__image"><img src="assets/products/ampoule-centella.jpg"></div><div class="product-card__brand">SKIN1004</div><div class="product-card__name">Centella Ampoule</div><div class="product-card__price">€28.00</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__legal">
+      <span>© 2026 MiiN Cosmetics S.L.</span>
+      <span class="site-footer__glamar">Powered by GlamAR · mockup</span>
+    </div>
+  </div>
+</footer>
+
+<!-- VTO FLOW -->
+<div id="vto-flow" class="flow">
+  <div class="flow__header">
+    <button class="flow__back" aria-label="Back">←</button>
+    <div class="flow__title">
+      <small>MiiN Beauty Assistant</small>
+      <div class="flow__title-main">Laka · Fruity Glam Tint · Apple Crush</div>
+    </div>
+    <button class="flow__help" aria-label="Help">?</button>
+  </div>
+
+  <div class="stage">
+    <video id="vto-video" autoplay muted playsinline style="display:none"></video>
+    <canvas id="vto-canvas"></canvas>
+    <div class="stage__placeholder">
+      <h3><span class="lang-en">Allow camera to try live</span><span class="lang-es">Permite la cámara para probar en vivo</span></h3>
+      <p><span class="lang-en">We'll overlay the shade in real time. Your camera stream stays on your device.</span><span class="lang-es">Superponemos el tono en tiempo real. Tu cámara no sale del dispositivo.</span></p>
+      <button class="btn btn--rose" onclick="navigator.mediaDevices.getUserMedia({video:true}).then(s=>{s.getTracks().forEach(t=>t.stop());location.reload()})"><span class="lang-en">Enable camera</span><span class="lang-es">Activar cámara</span></button>
+    </div>
+
+    <div class="tool-rail">
+      <button title="Compare split">⬌</button>
+      <button title="Flip camera">↻</button>
+      <button title="Layers">≡<span class="badge">4</span></button>
+      <button title="Adjust">⟟</button>
+      <button title="Add">+</button>
+    </div>
+  </div>
+
+  <div class="shutter-row" style="--sheet-h: 270px;">
+    <button class="soft-btn" id="vto-bag">⊕ <span class="lang-en">Bag</span><span class="lang-es">Bolsa</span></button>
+    <button class="shutter" aria-label="Snapshot"></button>
+    <button class="soft-btn" id="vto-save">♡ <span class="lang-en">Save shade</span><span class="lang-es">Guardar tono</span></button>
+  </div>
+
+  <!-- Bottom sheet -->
+  <div class="sheet">
+    <div class="sheet__tabs">
+      <button class="sheet__tab active" data-tab="shades"><span class="lang-en">Shades</span><span class="lang-es">Tonos</span></button>
+      <button class="sheet__tab" data-tab="finish"><span class="lang-en">Finish</span><span class="lang-es">Acabado</span></button>
+      <button class="sheet__tab" data-tab="others"><span class="lang-en">Other lip products</span><span class="lang-es">Otros labiales</span></button>
+    </div>
+    <div id="vto-panel-shades" class="sheet__panel active">
+      <div class="shade-rail" id="vto-shades"></div>
+    </div>
+    <div id="vto-panel-finish" class="sheet__panel">
+      <div class="finish-row" id="vto-finishes"></div>
+      <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;"><span class="lang-en">Matching MiiN picks</span><span class="lang-es">MiiN picks</span></div>
+      <div class="rec-card">
+        <span class="rec-card__img"><img src="assets/products/lipstick-thin-glow.jpg" alt=""></span>
+        <span class="rec-card__text">
+          <span class="rec-card__brand">Romand</span>
+          <span class="rec-card__name">Thin Glow Tint</span>
+          <span class="rec-card__meta">Satin · 6 shades</span>
+        </span>
+        <span class="rec-card__price">€17.99</span>
+      </div>
+      <div class="rec-card">
+        <span class="rec-card__img"><img src="assets/products/lipstick-bonding-glow.jpg" alt=""></span>
+        <span class="rec-card__text">
+          <span class="rec-card__brand">Unleashia</span>
+          <span class="rec-card__name">Bonding Glow Lipstick</span>
+          <span class="rec-card__meta">Satin · 8 shades</span>
+        </span>
+        <span class="rec-card__price">€22.00</span>
+      </div>
+    </div>
+    <div id="vto-panel-others" class="sheet__panel">
+      <div class="other-list" id="vto-others"></div>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/beauty-id.js"></script>
+<script src="scripts/save-id.js"></script>
+<script src="scripts/pdp-shell.js"></script>
+<script src="scripts/vto.js"></script>
+<script src="scripts/demo-nav.js"></script>
+<script>
+  // Sync selected PDP swatch name with the try-on CTA & sync in-flow title
+  document.querySelectorAll('#pdp-shades .shade-swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('#pdp-shades .shade-swatch').forEach(x => x.classList.remove('active'));
+      sw.classList.add('active');
+      document.getElementById('shade-name').textContent = sw.dataset.name;
+    });
+  });
+  // Quantity
+  let q = 1;
+  document.getElementById('qty-m').addEventListener('click', () => { q = Math.max(1, q - 1); document.getElementById('qty').textContent = q; });
+  document.getElementById('qty-p').addEventListener('click', () => { q += 1; document.getElementById('qty').textContent = q; });
+</script>
+</body>
+</html>

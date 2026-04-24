@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiiN Mirror · C/Bruc 49 Barcelona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/mirror.css">
+</head>
+<body class="mirror">
+
+<div class="mirror-frame">
+  <!-- Header -->
+  <div class="mirror-header">
+    <div class="mirror-header__store">
+      <span class="mirror-header__dot"></span>
+      <div>
+        <small>MiiN Boutique</small>
+        <strong>Barcelona · C/Bruc 49</strong>
+      </div>
+    </div>
+    <div class="mirror-header__logo">M<span>ii</span>N <span style="font-size:12px; letter-spacing:0.14em; color:var(--muted); font-family:var(--font-body); text-transform:uppercase; font-style:normal; margin-left:8px;">Beauty Mirror</span></div>
+    <div class="mirror-header__time" id="mirror-time">14:32 · <span class="lang-en">Tuesday</span><span class="lang-es">Martes</span></div>
+  </div>
+
+  <!-- Body -->
+  <div class="mirror-body">
+    <!-- Hero (left) -->
+    <div class="mirror-hero">
+      <div>
+        <span class="eyebrow" style="color:var(--rose-ink);"><span class="lang-en">MiiN Beauty Assistant</span><span class="lang-es">MiiN Beauty Assistant</span></span>
+        <h1 style="margin-top:16px;">
+          <span class="lang-en">Your <em>glow</em> starts here.<br>Anywhere. Remembered.</span>
+          <span class="lang-es">Tu <em>glow</em> empieza aquí.<br>En cualquier lugar. Recordado.</span>
+        </h1>
+        <p class="mirror-hero__sub">
+          <span class="lang-en">Scan your skin, hair or try a lip shade. Save it to your MiiN Beauty ID and continue at home — or in any of our 48 boutiques.</span>
+          <span class="lang-es">Escanea tu piel, cabello o prueba un tono. Guárdalo en tu MiiN Beauty ID y sigue en casa — o en cualquiera de nuestras 48 tiendas.</span>
+        </p>
+      </div>
+
+      <!-- Phone entry -->
+      <div>
+        <div class="mirror-phone">
+          <div class="mirror-phone__label"><span class="lang-en">Have a MiiN Beauty ID? Log in with your phone</span><span class="lang-es">¿Tienes Beauty ID? Entra con tu teléfono</span></div>
+          <div class="mirror-phone__row">
+            <span class="mirror-phone__flag">🇪🇸</span>
+            <span style="font-weight:500;">+34</span>
+            <span class="mirror-phone__digits">· · · · · · · · ·</span>
+            <button class="mirror-phone__cta"><span class="lang-en">Enter</span><span class="lang-es">Entrar</span></button>
+          </div>
+          <a class="mirror-phone__skip" href="#"><span class="lang-en">— or start fresh →</span><span class="lang-es">— o empieza de cero →</span></a>
+        </div>
+        <div class="mono" style="font-size:11px; color:var(--muted); margin-top:18px; max-width:420px;">
+          <span class="lang-en">Your scan stays in this mirror for 30 minutes, then transfers to your phone. No staff sees your face. EU · GDPR.</span>
+          <span class="lang-es">El escaneo vive 30 min en este espejo y luego pasa a tu móvil. Nadie del equipo ve tu cara. UE · RGPD.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tiles (right) -->
+    <div class="mirror-tiles">
+      <button class="mirror-tile mirror-tile--rose" data-mirror-scan="skin">
+        <div>
+          <div class="mirror-tile__num">01</div>
+          <div class="mirror-tile__title"><span class="lang-en">Skin <em>AI</em></span><span class="lang-es">Piel <em>AI</em></span></div>
+          <div class="mirror-tile__sub"><span class="lang-en">14 concerns · 5 seconds</span><span class="lang-es">14 factores · 5 segundos</span></div>
+        </div>
+        <span class="mirror-tile__cta"><span class="lang-en">Start scan</span><span class="lang-es">Empezar</span></span>
+      </button>
+      <button class="mirror-tile" data-mirror-scan="hair">
+        <div>
+          <div class="mirror-tile__num">02</div>
+          <div class="mirror-tile__title"><span class="lang-en">Hair <em>AI</em></span><span class="lang-es">Cabello <em>AI</em></span></div>
+          <div class="mirror-tile__sub"><span class="lang-en">Scalp + strands diagnosis</span><span class="lang-es">Cuero cabelludo + puntas</span></div>
+        </div>
+        <span class="mirror-tile__cta"><span class="lang-en">Diagnose</span><span class="lang-es">Diagnosticar</span></span>
+      </button>
+      <button class="mirror-tile mirror-tile--sage" data-mirror-scan="vto">
+        <div>
+          <div class="mirror-tile__num">03</div>
+          <div class="mirror-tile__title"><span class="lang-en">Try a lip shade</span><span class="lang-es">Probar un tono</span></div>
+          <div class="mirror-tile__sub"><span class="lang-en">Live overlay · all 80 SKUs</span><span class="lang-es">En vivo · 80 SKUs</span></div>
+        </div>
+        <span class="mirror-tile__cta"><span class="lang-en">Open VTO</span><span class="lang-es">Abrir VTO</span></span>
+      </button>
+      <button class="mirror-tile mirror-tile--ink" data-mirror-scan="resume">
+        <div>
+          <div class="mirror-tile__num">04</div>
+          <div class="mirror-tile__title"><span class="lang-en">Resume <em>my</em> glow</span><span class="lang-es">Retomar <em>mi</em> glow</span></div>
+          <div class="mirror-tile__sub"><span class="lang-en">Log in · see your scans from any MiiN store</span><span class="lang-es">Entra · escaneos de cualquier tienda</span></div>
+        </div>
+        <span class="mirror-tile__cta"><span class="lang-en">Enter phone</span><span class="lang-es">Teléfono</span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="mirror-footer">
+    <div class="mirror-footer__privacy">
+      <span>◉</span>
+      <span><span class="lang-en">Camera off when idle. Data stays on-device until you save.</span><span class="lang-es">Cámara apagada en reposo. Tus datos quedan en el espejo hasta que guardes.</span></span>
+    </div>
+    <div class="mirror-footer__help">
+      <span class="lang-en">Need help?</span><span class="lang-es">¿Necesitas ayuda?</span>
+      <span class="chip chip--ink"><span class="lang-en">Tap to call associate</span><span class="lang-es">Llamar al equipo</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- Scan overlay (simple, mirror-themed) -->
+<div class="mirror-scan" id="mirror-scan">
+  <div class="mirror-scan__head">
+    <button class="flow__back" onclick="closeMirrorScan()">←</button>
+    <div><span class="eyebrow" style="color:var(--rose-ink);">MiiN Beauty Mirror · <span id="mirror-scan-store">C/Bruc 49</span></span><h4 style="font-family:var(--font-display); font-size:22px; margin:2px 0 0;" id="mirror-scan-title">Hair analysis</h4></div>
+    <div style="width:40px;"></div>
+  </div>
+
+  <!-- STEP 1: get-ready -->
+  <div class="mirror-scan__body" id="mscan-step-1">
+    <div class="mirror-scan__card">
+      <span class="eyebrow" style="color:var(--rose-ink);"><span class="lang-en">Step 01 · get ready</span><span class="lang-es">Paso 01 · prepárate</span></span>
+      <h2 style="margin-top:8px;"><span class="lang-en">Part your hair and <em style="font-style:italic;">centre the parting.</em></span><span class="lang-es">Separa tu pelo y <em style="font-style:italic;">centra la raya.</em></span></h2>
+      <p style="color:var(--ink-soft); margin:16px 0 24px;">
+        <span class="lang-en">The scan reads 6 dimensions — scalp, moisture, density, damage, frizz, oil. It stays in this mirror for 30 min or until you save it to your Beauty ID.</span>
+        <span class="lang-es">El escaneo lee 6 factores. Vive 30 min en este espejo o hasta que lo guardes en tu Beauty ID.</span>
+      </p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn--primary" onclick="mirrorStartScan()"><span class="lang-en">Start scan</span><span class="lang-es">Empezar escaneo</span></button>
+        <button class="btn btn--outline" onclick="closeMirrorScan()"><span class="lang-en">Back</span><span class="lang-es">Volver</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: analyzing -->
+  <div class="mirror-scan__body" id="mscan-step-2" style="display:none;">
+    <div class="mirror-scan__card" style="text-align:center;">
+      <div style="width:120px; height:120px; margin:0 auto 24px; border-radius:50%; border:2px solid rgba(43,43,43,0.15); border-top-color: var(--rose-ink); animation: spin 1s linear infinite;"></div>
+      <h2 style="margin-bottom:6px;"><span class="lang-en">Reading <em style="font-style:italic;">6 dimensions…</em></span><span class="lang-es">Leyendo <em style="font-style:italic;">6 factores…</em></span></h2>
+      <p style="color:var(--muted); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; margin:0;"><span class="lang-en">Scalp · moisture · density · damage · frizz · oil</span><span class="lang-es">Cuero · hidratación · densidad · daño · frizz · aceite</span></p>
+    </div>
+  </div>
+
+  <!-- STEP 3: mini-result + save to phone -->
+  <div class="mirror-scan__body" id="mscan-step-3" style="display:none; padding: 24px 48px;">
+    <div style="max-width: 920px; margin: 0 auto; background:#fff; border-radius:20px; box-shadow: var(--shadow-md); overflow:hidden;">
+      <div style="display:grid; grid-template-columns: 1.2fr 1fr; min-height: 520px;">
+        <!-- Left: scores + hero -->
+        <div style="padding: 36px 40px; border-right:1px solid var(--border-light);">
+          <span class="eyebrow" style="color:var(--rose-ink);"><span class="lang-en">Your hair today</span><span class="lang-es">Tu cabello hoy</span></span>
+          <h2 style="margin:8px 0 6px; font-size:34px;"><span class="lang-en">Balanced scalp, <em style="font-style:italic;">thirsty strands.</em></span><span class="lang-es">Cuero equilibrado, <em style="font-style:italic;">puntas sedientas.</em></span></h2>
+          <p style="font-size:12px; color:var(--muted); margin: 0 0 24px; letter-spacing:0.06em;"><span id="mscan-ts">22 April · 15:42 · C/Bruc 49 · Mirror #2</span></p>
+          <div id="mscan-scores" style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px;"></div>
+          <p style="margin-top:22px; font-size:13px; color:var(--ink-soft); line-height:1.5;"><span class="lang-en"><strong>Takeaway:</strong> Hydration and scalp are your weakest scores. We've picked 4 MiiN products that target exactly those.</span><span class="lang-es"><strong>Conclusión:</strong> Hidratación y cuero son tus puntos débiles. Elegimos 4 productos MiiN para esos.</span></p>
+        </div>
+        <!-- Right: routine + save -->
+        <div style="padding: 36px 32px; background: var(--surface-warm);">
+          <h3 style="font-size:20px; margin-bottom:14px;"><span class="lang-en">Your 4-step routine</span><span class="lang-es">Tu rutina · 4 pasos</span></h3>
+          <div id="mscan-routine" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom: 18px;"></div>
+
+          <!-- Save block -->
+          <div style="background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:16px;">
+            <div class="eyebrow" style="color:var(--rose-ink); margin-bottom:6px;">✓ <span class="lang-en">Save to your phone</span><span class="lang-es">Guardar en tu móvil</span></div>
+            <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.04em; padding:10px 0;" id="mscan-phone">+34 612 345 678</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn--primary btn--sm btn--block" onclick="mirrorSaveToPhone()"><span class="lang-en">WhatsApp me the routine</span><span class="lang-es">Envíamelo por WhatsApp</span></button>
+            </div>
+            <div class="mono" style="font-size:10px; color:var(--muted); margin-top:10px; text-align:center;"><span class="lang-en">Continues at home · in any of 48 MiiN stores</span><span class="lang-es">Sigue en casa · en cualquiera de 48 tiendas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: sent confirmation -->
+  <div class="mirror-scan__body" id="mscan-step-4" style="display:none;">
+    <div class="mirror-scan__card" style="text-align:center; background:var(--rose);">
+      <div style="font-family: var(--font-display); font-size: 64px; font-style:italic; line-height:1; margin-bottom:8px;">✓</div>
+      <h2 style="margin-bottom:6px;"><span class="lang-en">Sent to <em style="font-style:italic;">Sara</em> on WhatsApp.</span><span class="lang-es">Enviado a <em style="font-style:italic;">Sara</em> por WhatsApp.</span></h2>
+      <p style="color:var(--ink-soft); margin: 8px 0 20px;"><span class="lang-en">Your 4-step routine and scan result are now in your Beauty ID. Continue shopping at your own pace.</span><span class="lang-es">Tu rutina y escaneo ya están en tu Beauty ID. Sigue comprando a tu ritmo.</span></p>
+      <p class="mono" style="font-size:11px; color:var(--muted); margin:0 0 18px;"><span class="lang-en">Mirror session ends in 00:28</span><span class="lang-es">Sesión del espejo termina en 00:28</span></p>
+      <button class="btn btn--outline" onclick="closeMirrorScan()"><span class="lang-en">Thank you, MiiN.</span><span class="lang-es">Gracias, MiiN.</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/beauty-id.js"></script>
+<script src="scripts/demo-nav.js"></script>
+<script>
+  // Live time
+  function tick() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const daysEs = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const el = document.getElementById('mirror-time');
+    el.innerHTML = `${pad(d.getHours())}:${pad(d.getMinutes())} · <span class="lang-en">${days[d.getDay()]}</span><span class="lang-es">${daysEs[d.getDay()]}</span>`;
+  }
+  setInterval(tick, 30000); tick();
+
+  const HAIR_SCORES = [
+    { name_en:'Scalp health', name_es:'Cuero cabelludo', value: 52, weak:true },
+    { name_en:'Density',      name_es:'Densidad',        value: 68 },
+    { name_en:'Moisture',     name_es:'Hidratación',     value: 41, weak:true },
+    { name_en:'Damage',       name_es:'Daño',            value: 58 },
+    { name_en:'Frizz',        name_es:'Encrespamiento',  value: 63 },
+    { name_en:'Oil balance',  name_es:'Aceite',          value: 72, strong:true },
+  ];
+  const HAIR_ROUTINE = [
+    { step_en:'01 · Cleanse',   step_es:'01 · Limpieza',  brand:'Dr.FORHAIR',  name:'Rosemary Scalp',       img:'assets/products/shampoo-rosemary.jpg' },
+    { step_en:'02 · Nourish',   step_es:'02 · Nutrición', brand:'AROMATICA',   name:'Real Argan Repairing', img:'assets/products/shampoo-argan.jpg' },
+    { step_en:'03 · Treat',     step_es:'03 · Tratar',    brand:'Dr.FORHAIR',  name:'Real Tamanu Scalp',    img:'assets/products/shampoo-tamanu.jpg' },
+    { step_en:'04 · Strengthen',step_es:'04 · Fortalecer',brand:'Mise en Scène',name:'Beer Yeast',          img:'assets/products/shampoo-beer-yeast.jpg' },
+  ];
+
+  function showStep(n) {
+    [1,2,3,4].forEach(i => {
+      const el = document.getElementById('mscan-step-' + i);
+      if (el) el.style.display = (i === n ? 'flex' : 'none');
+    });
+  }
+
+  window.closeMirrorScan = function () {
+    document.getElementById('mirror-scan').classList.remove('open');
+    showStep(1);
+  };
+
+  window.mirrorStartScan = function () {
+    showStep(2);
+    setTimeout(() => {
+      renderMirrorResult();
+      showStep(3);
+    }, 2200);
+  };
+
+  window.mirrorSaveToPhone = function () {
+    showStep(4);
+    // Persist to Beauty ID so the loop shows in beauty-id.html
+    BeautyID.set({ phone: '+34 612 345 678', name: 'Sara' });
+    BeautyID.addHairScan({
+      channel: 'in-store',
+      store: 'C/Bruc 49 · Mirror #2',
+      scores: HAIR_SCORES.map(s => ({ name: s.name_en, value: s.value })),
+    });
+  };
+
+  function renderMirrorResult() {
+    const lang = document.body.classList.contains('es') ? 'es' : 'en';
+    const sg = document.getElementById('mscan-scores');
+    sg.innerHTML = HAIR_SCORES.map(s => `
+      <div class="score-row ${s.weak ? 'weak' : s.strong ? 'strong' : ''}">
+        <div class="score-row__name" style="font-size:13px;">${lang === 'es' ? s.name_es : s.name_en}</div>
+        <div class="score-row__val">${s.value}/100</div>
+        <div class="score-bar"><div class="score-bar__fill" style="width:${s.value}%;"></div></div>
+      </div>
+    `).join('');
+    const rr = document.getElementById('mscan-routine');
+    rr.innerHTML = HAIR_ROUTINE.map(r => `
+      <div style="display:flex; gap:10px; align-items:center; padding:8px; background:#fff; border-radius:10px;">
+        <div style="width:44px; height:44px; background:var(--surface); border-radius:6px; overflow:hidden; flex:0 0 auto; display:flex; align-items:center; justify-content:center;"><img src="${r.img}" style="max-width:80%; max-height:80%; object-fit:contain; mix-blend-mode:multiply;"></div>
+        <div style="min-width:0;">
+          <div class="mono" style="font-size:9px; color:var(--rose-ink); letter-spacing:0.06em;">${lang === 'es' ? r.step_es : r.step_en}</div>
+          <div style="font-size:12px; font-weight:500; line-height:1.2; margin-top:2px;">${r.brand}</div>
+          <div style="font-size:11px; color:var(--muted);">${r.name}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('[data-mirror-scan]').forEach(b => {
+    b.addEventListener('click', () => {
+      const kind = b.dataset.mirrorScan;
+      const titles = { skin: 'Skin analysis', hair: 'Hair analysis', vto: 'Lip try-on', resume: 'Resume my glow' };
+      document.getElementById('mirror-scan-title').textContent = titles[kind] || 'Scan';
+      document.getElementById('mirror-scan').classList.add('open');
+      showStep(1);
+    });
+  });
+</script>
+</body>
+</html>

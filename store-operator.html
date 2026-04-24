@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiiN Operator · Laia · C/Bruc 49</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+  body.op { background: #111; color: #fff; font-size: 14px; }
+  body.op a { color: inherit; }
+  body.op .mono { color: rgba(255,255,255,0.6); }
+
+  .op-frame {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .op-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: #000;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: var(--font-body);
+  }
+  .op-top__left { display: flex; align-items: center; gap: 18px; }
+  .op-top__brand {
+    font-family: var(--font-display); font-size: 20px;
+  }
+  .op-top__brand em { font-style: italic; }
+  .op-top__chip {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    background: var(--rose-ink); color: #fff; padding: 3px 8px; border-radius: 999px;
+  }
+  .op-top__store { font-size: 12px; letter-spacing: 0.06em; color: rgba(255,255,255,0.7); }
+  .op-top__right { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+  .op-top__user { display: flex; align-items: center; gap: 10px; }
+  .op-top__user .av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--sage));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 16px; color: var(--ink);
+  }
+  .op-top__logout { color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .op-body {
+    display: grid;
+    grid-template-columns: 320px 1fr 340px;
+    gap: 0;
+    min-height: 0;
+  }
+  .op-col {
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .op-col:last-child { border-right: 0; }
+  .op-col h3 {
+    font-family: var(--font-body);
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+
+  /* Queue / today column */
+  .queue-item {
+    display: grid; grid-template-columns: 36px 1fr auto;
+    gap: 10px; align-items: center;
+    padding: 10px; border-radius: 10px; cursor: pointer;
+    margin-bottom: 6px;
+    transition: background 150ms;
+  }
+  .queue-item:hover { background: rgba(255,255,255,0.04); }
+  .queue-item.active { background: rgba(249, 228, 226, 0.1); box-shadow: inset 2px 0 0 var(--rose); }
+  .queue-item .av {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #2a2a2a; display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 15px;
+  }
+  .queue-item__name { font-size: 13px; font-weight: 500; }
+  .queue-item__status { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+  .queue-item__dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--sage);
+  }
+  .queue-item.walk-in .queue-item__dot { background: var(--rose); }
+
+  /* Middle — Sara's dossier */
+  .op-hero {
+    display: flex; align-items: center; gap: 24px;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(249,228,226,0.12), rgba(200,209,183,0.08));
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .op-hero__pulse {
+    position: absolute; top: 14px; right: 18px;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    background: rgba(249,228,226,0.2); color: var(--rose);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .op-hero__av {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--sage));
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 36px; color: var(--ink);
+  }
+  .op-hero__name { font-family: var(--font-display); font-size: 36px; line-height: 1.05; color:#fff; }
+  .op-hero__meta { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 6px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .op-hero__meta span::before { content: "·"; margin-right: 14px; color: rgba(255,255,255,0.2); }
+  .op-hero__meta span:first-child::before { content: ""; margin:0; }
+
+  .op-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .op-card {
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .op-card h4 {
+    font-family: var(--font-body);
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .op-card h4 .tag { font-size: 10px; background: rgba(249,228,226,0.15); color: var(--rose); padding: 2px 8px; border-radius: 999px; letter-spacing: 0.06em; }
+  .op-card__title { font-family: var(--font-display); font-size: 22px; line-height: 1.1; color:#fff; }
+  .op-card__sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top:6px; }
+
+  .score-op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 12px; }
+  .score-op-row { font-size: 11px; color: rgba(255,255,255,0.7); display: grid; grid-template-columns: 1fr auto; padding: 3px 0; }
+  .score-op-row + .score-op-bar { margin-bottom: 4px; }
+  .score-op-bar { grid-column: 1 / -1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-top: 2px; }
+  .score-op-bar__fill { height: 100%; background: linear-gradient(90deg, var(--rose-ink), var(--rose)); }
+  .score-op-row.weak + .score-op-bar .score-op-bar__fill { background: linear-gradient(90deg, #C9886B, #E9B299); }
+  .score-op-row.strong + .score-op-bar .score-op-bar__fill { background: linear-gradient(90deg, #7A9973, var(--sage)); }
+
+  .shades-op { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .shade-op { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  .shade-op__dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+  }
+  .shade-op__name { font-size: 9px; color: rgba(255,255,255,0.7); letter-spacing: 0.02em; }
+
+  /* Timeline */
+  .op-timeline {
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .op-timeline h4 {
+    font-family: var(--font-body);
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 12px;
+  }
+  .op-tl-row {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    font-size: 12px;
+  }
+  .op-tl-row:last-child { border-bottom: 0; }
+  .op-tl-row .mono { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+  .op-tl-row .kind {
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .op-tl-row .kind.store { color: var(--rose); }
+
+  /* Right rail — actions + notes */
+  .op-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .op-action {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 150ms;
+  }
+  .op-action:hover { background: #232323; }
+  .op-action__icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(249,228,226,0.12); color: var(--rose);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; flex: 0 0 auto;
+  }
+  .op-action__body { flex: 1; min-width: 0; }
+  .op-action__body strong { font-size: 13px; display: block; color: #fff; }
+  .op-action__body small { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .op-action.primary { background: var(--rose); color: var(--ink); border-color: transparent; }
+  .op-action.primary .op-action__icon { background: rgba(43,43,43,0.15); color: var(--ink); }
+  .op-action.primary .op-action__body strong { color: var(--ink); }
+  .op-action.primary .op-action__body small { color: var(--ink-soft); }
+
+  /* Notes */
+  .op-notes {
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .op-notes h4 {
+    font-family: var(--font-body);
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 10px;
+  }
+  .op-notes textarea {
+    width: 100%;
+    background: transparent;
+    border: 0; resize: vertical;
+    color: #fff; font-family: var(--font-body); font-size: 13px; line-height: 1.55;
+    min-height: 120px; outline: none;
+  }
+  .op-notes textarea::placeholder { color: rgba(255,255,255,0.3); font-style: italic; }
+  .op-notes__foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 12px;
+    font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .op-notes__save {
+    background: var(--rose); color: var(--ink);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* Stock chip */
+  .stock-row {
+    display: grid; grid-template-columns: 36px 1fr auto;
+    gap: 10px; align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+  }
+  .stock-row:first-child { border-top: 0; }
+  .stock-row img { width: 36px; height: 36px; background: #fff; border-radius: 6px; padding: 3px; object-fit: contain; mix-blend-mode: multiply; }
+  .stock-row strong { font-size: 12px; display: block; font-weight: 500; }
+  .stock-row small { font-size: 10px; color: rgba(255,255,255,0.5); }
+  .stock-chip {
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .stock-chip--ok { background: rgba(200,209,183,0.2); color: var(--sage); }
+  .stock-chip--low { background: rgba(201, 136, 107, 0.18); color: #E9B299; }
+
+  @media (max-width: 1200px) {
+    .op-body { grid-template-columns: 260px 1fr; }
+    .op-right { display: none; }
+  }
+</style>
+</head>
+<body class="op">
+
+<div class="op-frame">
+  <!-- Top bar -->
+  <div class="op-top">
+    <div class="op-top__left">
+      <span class="op-top__brand">M<em>ii</em>N</span>
+      <span class="op-top__chip">Operator</span>
+      <span class="op-top__store">Barcelona · C/Bruc 49 · iPad #3</span>
+    </div>
+    <div class="op-top__right">
+      <span class="mono" id="op-time">15:42 · Tue</span>
+      <div class="op-top__user">
+        <span class="av">L</span>
+        <div>
+          <div style="font-size: 12px;">Laia Martín</div>
+          <div class="mono" style="font-size: 10px;">Beauty Advisor · Shift 14:00–20:00</div>
+        </div>
+      </div>
+      <span class="op-top__logout">Sign out</span>
+    </div>
+  </div>
+
+  <!-- Main body: 3 columns -->
+  <div class="op-body">
+
+    <!-- LEFT · Queue / today -->
+    <div class="op-col">
+      <h3>Today · C/Bruc 49</h3>
+
+      <div style="background:#1a1a1a; border-radius:10px; padding:10px; margin-bottom:14px;">
+        <div class="mono" style="font-size:10px; color:rgba(255,255,255,0.5);">This shift</div>
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-display); margin-top:4px;">
+          <span><span style="font-size:22px;">14</span> <span style="font-size:11px; color:rgba(255,255,255,0.5);">walk-ins</span></span>
+          <span><span style="font-size:22px;">9</span> <span style="font-size:11px; color:rgba(255,255,255,0.5);">scans</span></span>
+          <span><span style="font-size:22px;">6</span> <span style="font-size:11px; color:rgba(255,255,255,0.5);">IDs</span></span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px;">In store now · 3</h3>
+
+      <div class="queue-item active walk-in">
+        <span class="av">S</span>
+        <div>
+          <div class="queue-item__name">Sara Gómez <em style="font-style:italic; color:rgba(255,255,255,0.5); font-weight:400;">· returning</em></div>
+          <div class="queue-item__status">Mirror #2 · just scanned · 2 min ago</div>
+        </div>
+        <span class="queue-item__dot"></span>
+      </div>
+
+      <div class="queue-item">
+        <span class="av">M</span>
+        <div>
+          <div class="queue-item__name">Marta R.</div>
+          <div class="queue-item__status">Browsing skincare · 14 min</div>
+        </div>
+        <span class="queue-item__dot"></span>
+      </div>
+
+      <div class="queue-item">
+        <span class="av">Y</span>
+        <div>
+          <div class="queue-item__name">Yuki T.</div>
+          <div class="queue-item__status">New · no Beauty ID</div>
+        </div>
+        <span class="queue-item__dot" style="background:#777;"></span>
+      </div>
+
+      <h3 style="margin-top:20px;">Booked · in-cabin</h3>
+
+      <div class="queue-item">
+        <span class="av" style="background:var(--rose); color:var(--ink);">A</span>
+        <div>
+          <div class="queue-item__name">Ana B. · 16:00</div>
+          <div class="queue-item__status">Glass skin facial · 45 min</div>
+        </div>
+        <span class="mono" style="font-size:10px; color:rgba(255,255,255,0.4);">18m</span>
+      </div>
+
+      <div class="queue-item">
+        <span class="av" style="background:var(--sage); color:var(--ink);">J</span>
+        <div>
+          <div class="queue-item__name">Júlia F. · 17:30</div>
+          <div class="queue-item__status">Nail art · 60 min</div>
+        </div>
+        <span class="mono" style="font-size:10px; color:rgba(255,255,255,0.4);">1h48m</span>
+      </div>
+    </div>
+
+    <!-- MIDDLE · Customer dossier -->
+    <div class="op-col">
+      <!-- Hero -->
+      <div class="op-hero">
+        <span class="op-hero__pulse">● Just walked in</span>
+        <div class="op-hero__av">S</div>
+        <div>
+          <div class="mono" style="font-size: 10px; color:rgba(255,255,255,0.5); letter-spacing: 0.12em;">MiiN Beauty ID · miin_260318 · joined 18 Mar</div>
+          <h1 class="op-hero__name">Sara Gómez</h1>
+          <div class="op-hero__meta">
+            <span>+34 612 345 678</span>
+            <span>Home · C/Bruc 49</span>
+            <span>Last visit · 19 Apr (in-store)</span>
+            <span>Total spend · €412 / 6 orders</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards: skin + hair -->
+      <div class="op-cards">
+        <div class="op-card">
+          <h4>Last skin scan <span class="tag">22 Apr · web</span></h4>
+          <div class="op-card__title">Hydrated, but <em style="font-style:italic;">UV-fatigued</em>.</div>
+          <div class="op-card__sub">14 dimensions · analysed today · on PDP</div>
+          <div class="score-op-grid">
+            <div class="score-op-row weak"><span>Hydration</span><span>74</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:74%;"></div></div>
+            <div class="score-op-row weak"><span>Pigmentation</span><span>38</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:38%;"></div></div>
+            <div class="score-op-row weak"><span>UV damage</span><span>48</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:48%;"></div></div>
+            <div class="score-op-row strong"><span>Elasticity</span><span>78</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:78%;"></div></div>
+          </div>
+        </div>
+
+        <div class="op-card">
+          <h4>Last hair scan <span class="tag" style="background: rgba(200,209,183,0.2); color: var(--sage);">19 Apr · mirror #2</span></h4>
+          <div class="op-card__title">Balanced scalp, <em style="font-style:italic;">thirsty strands</em>.</div>
+          <div class="op-card__sub">6 dimensions · in this store · 3 days ago</div>
+          <div class="score-op-grid">
+            <div class="score-op-row weak"><span>Moisture</span><span>41</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:41%;"></div></div>
+            <div class="score-op-row weak"><span>Scalp</span><span>52</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:52%;"></div></div>
+            <div class="score-op-row"><span>Density</span><span>68</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:68%;"></div></div>
+            <div class="score-op-row strong"><span>Oil balance</span><span>72</span></div>
+            <div class="score-op-bar"><div class="score-op-bar__fill" style="width:72%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shades -->
+      <div class="op-card" style="margin-bottom: 20px;">
+        <h4>Saved shades <span class="tag" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6);">4 saved · last in web VTO</span></h4>
+        <div class="shades-op">
+          <div class="shade-op"><span class="shade-op__dot" style="background:#A02235"></span><span class="shade-op__name">Cherry Bomb</span></div>
+          <div class="shade-op"><span class="shade-op__dot" style="background:#D06256"></span><span class="shade-op__name">Peach Mong</span></div>
+          <div class="shade-op"><span class="shade-op__dot" style="background:#B4514E"></span><span class="shade-op__name">Rosemary</span></div>
+          <div class="shade-op"><span class="shade-op__dot" style="background:#8A3A55"></span><span class="shade-op__name">Plum Pick</span></div>
+          <div class="shade-op"><span class="shade-op__dot" style="background:#7A2A3E"></span><span class="shade-op__name">Figgy</span></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="op-timeline">
+        <h4>Session timeline · today</h4>
+        <div class="op-tl-row">
+          <span class="mono">15:31</span>
+          <span><strong>Door sensor</strong> — entered C/Bruc 49 (auto-detected via MiiN app BT beacon)</span>
+          <span class="kind">store</span>
+        </div>
+        <div class="op-tl-row">
+          <span class="mono">15:38</span>
+          <span><strong>Mirror #2</strong> — hair scan completed · sent to her WhatsApp</span>
+          <span class="kind store">mirror</span>
+        </div>
+        <div class="op-tl-row">
+          <span class="mono">15:40</span>
+          <span><strong>Asked Laia</strong> — "Does SKIN1004 pigment ampoule suit my skin?"</span>
+          <span class="kind">notes</span>
+        </div>
+        <div class="op-tl-row">
+          <span class="mono">15:42</span>
+          <span><em style="font-style:italic; color:rgba(255,255,255,0.65);">— current —</em></span>
+          <span class="kind" style="color:var(--rose);">live</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT · Actions + stock + notes -->
+    <div class="op-col op-right">
+      <h3>Act on this customer</h3>
+      <div class="op-actions">
+        <button class="op-action primary">
+          <span class="op-action__icon">◉</span>
+          <span class="op-action__body">
+            <strong>Start in-cabin consultation</strong>
+            <small>45-min slot open at 16:00</small>
+          </span>
+        </button>
+        <button class="op-action">
+          <span class="op-action__icon">⊕</span>
+          <span class="op-action__body">
+            <strong>Add SKIN1004 ampoule to bag</strong>
+            <small>The thing she just asked about — €32</small>
+          </span>
+        </button>
+        <button class="op-action">
+          <span class="op-action__icon">◐</span>
+          <span class="op-action__body">
+            <strong>Print routine card</strong>
+            <small>The 4 products from her skin scan</small>
+          </span>
+        </button>
+        <button class="op-action">
+          <span class="op-action__icon">★</span>
+          <span class="op-action__body">
+            <strong>Tag as VIP</strong>
+            <small>6 orders · €412 total — eligible</small>
+          </span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:22px;">Stock · her shades & routine</h3>
+      <div style="background:#1a1a1a; border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:8px 14px;">
+        <div class="stock-row">
+          <img src="assets/products/lipstick-fruity-glam.jpg" alt="">
+          <div><strong>Laka Fruity Glam · Cherry Bomb</strong><small>her saved shade</small></div>
+          <span class="stock-chip stock-chip--ok">8 in stock</span>
+        </div>
+        <div class="stock-row">
+          <img src="assets/products/serum-pore-remedy.jpg" alt="">
+          <div><strong>Mediheal Pore Remedy</strong><small>due for refill in 12d</small></div>
+          <span class="stock-chip stock-chip--ok">12 in stock</span>
+        </div>
+        <div class="stock-row">
+          <img src="assets/products/ampoule-centella.jpg" alt="">
+          <div><strong>SKIN1004 Pigment Ampoule</strong><small>she asked about this</small></div>
+          <span class="stock-chip stock-chip--low">2 left</span>
+        </div>
+        <div class="stock-row">
+          <img src="assets/products/shampoo-rosemary.jpg" alt="">
+          <div><strong>Dr.FORHAIR Rosemary</strong><small>step 01 of her hair routine</small></div>
+          <span class="stock-chip stock-chip--ok">6 in stock</span>
+        </div>
+      </div>
+
+      <div class="op-notes" style="margin-top:20px;">
+        <h4>Notes for Sara's next visit</h4>
+        <textarea placeholder="e.g. 'Preferred the matte finish; didn't like the strong rosemary smell. Try SKIN1004 Niacinamide next time.'"></textarea>
+        <div class="op-notes__foot">
+          <span>Private · only visible to Laia</span>
+          <button class="op-notes__save">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function tick() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    document.getElementById('op-time').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())} · ${days[d.getDay()]}`;
+  }
+  setInterval(tick, 30000); tick();
+</script>
+<script src="scripts/beauty-id.js"></script>
+<script src="scripts/demo-nav.js"></script>
+</body>
+</html>
